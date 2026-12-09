@@ -1,0 +1,70 @@
+<form method="POST"
+      action="<%= product.id ? '/admin/products/' + product.id + '/edit' : '/admin/products' %>"
+      style="max-width: 600px;">
+
+  <% if (!product.id) { %>
+    <input type="hidden" name="category_slug" value="<%= category %>">
+  <% } %>
+
+  <h5>General</h5>
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input type="text" name="name" class="form-control" value="<%= product.name || '' %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Brand</label>
+    <input type="text" name="brand" class="form-control" value="<%= product.brand || '' %>" required>
+  </div>
+  <div class="row">
+    <div class="col mb-3">
+      <label class="form-label">Price (S$)</label>
+      <input type="number" name="price" step="0.01" min="0" class="form-control"
+             value="<%= product.price ?? '' %>" required>
+    </div>
+    <div class="col mb-3">
+      <label class="form-label">Stock</label>
+      <input type="number" name="stock" min="0" class="form-control"
+             value="<%= product.stock ?? '' %>" required>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Image URL</label>
+    <input type="url" name="imageUrl" class="form-control" value="<%= product.imageUrl || '' %>">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea name="description" class="form-control" rows="3"><%= product.description || '' %></textarea>
+  </div>
+
+  <h5 class="mt-4">Specs</h5>
+  <% fields.forEach(f => {
+       let value = product.specs[f.name];
+       if (Array.isArray(value)) value = value.join(', ');   // cooler sockets
+  %>
+    <div class="mb-3">
+      <% if (f.type === 'select') { %>
+        <label class="form-label"><%= f.label %></label>
+        <select name="<%= f.name %>" class="form-select" required>
+          <% f.options.forEach(o => { %>
+            <option value="<%= o %>" <%= value === o ? 'selected' : '' %>><%= o %></option>
+          <% }) %>
+        </select>
+      <% } else if (f.type === 'checkbox') { %>
+        <div class="form-check">
+          <input type="checkbox" name="<%= f.name %>" id="<%= f.name %>" class="form-check-input"
+                 <%= value ? 'checked' : '' %>>
+          <label for="<%= f.name %>" class="form-check-label"><%= f.label %></label>
+        </div>
+      <% } else { %>
+        <label class="form-label"><%= f.label %></label>
+        <input type="<%= f.type %>" name="<%= f.name %>" class="form-control"
+               value="<%= value ?? '' %>"
+               <%= f.step ? 'step=' + f.step : '' %>
+               <%= f.required === false ? '' : 'required' %>>
+      <% } %>
+    </div>
+  <% }) %>
+
+  <button class="btn btn-primary"><%= product.id ? 'Save changes' : 'Save product' %></button>
+  <a href="/admin/products" class="btn btn-secondary">Cancel</a>
+</form>
