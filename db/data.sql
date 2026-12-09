@@ -38,40 +38,40 @@ INSERT INTO products (id, category_id, name, brand, price, stock) VALUES
 (17, 8, 'Peerless Assassin 120 SE', 'Thermalright', 49.00, 30),
 (18, 8, 'Liquid Freezer III 240', 'Arctic', 129.00, 10);
 
-INSERT INTO cpu_specs VALUES
+INSERT INTO cpu_specs (product_id, socket, cores, threads, base_clock_ghz, boost_clock_ghz, tdp_w, has_integrated_graphics) VALUES
 (1, 'AM5', 8, 16, 4.2, 5.0, 120, TRUE),
 (2, 'AM5', 6, 12, 3.8, 5.1, 65, TRUE),
 (3, 'LGA1700', 10, 16, 2.5, 4.6, 65, FALSE);
 
-INSERT INTO motherboard_specs VALUES
+INSERT INTO motherboard_specs (product_id, socket, chipset, form_factor, ram_type, ram_slots, max_ram_gb, m2_slots) VALUES
 (4, 'AM5', 'B650', 'ATX', 'DDR5', 4, 192, 3),
 (5, 'AM5', 'B650', 'Micro-ATX', 'DDR5', 4, 192, 2),
 (6, 'LGA1700', 'B760', 'Micro-ATX', 'DDR4', 4, 128, 2);
 
-INSERT INTO ram_specs VALUES
+INSERT INTO ram_specs (product_id, ram_type, capacity_gb, modules, speed_mhz) VALUES
 (7, 'DDR5', 32, 2, 6000),
 (8, 'DDR4', 16, 2, 3200);
 
-INSERT INTO gpu_specs VALUES
+INSERT INTO gpu_specs (product_id, chipset, vram_gb, length_mm, tdp_w, recommended_psu_w) VALUES
 (9, 'GeForce RTX 5070', 12, 261, 250, 650),
 (10, 'Radeon RX 9070 XT', 16, 313, 304, 750);
 
-INSERT INTO storage_specs VALUES
+INSERT INTO storage_specs (product_id, type, capacity_gb) VALUES
 (11, 'NVMe SSD', 1000),
 (12, 'NVMe SSD', 2000);
 
-INSERT INTO psu_specs VALUES
+INSERT INTO psu_specs (product_id, wattage, efficiency, modular) VALUES
 (13, 750, '80+ Gold', 'Full'),
 (14, 650, '80+ Bronze', 'None');
 
-INSERT INTO case_specs VALUES
+INSERT INTO case_specs (product_id, max_form_factor, max_gpu_length_mm, max_cooler_height_mm) VALUES
 (15, 'ATX', 392, 180),
 (16, 'Micro-ATX', 360, 159);
 
-INSERT INTO cooler_specs VALUES
+INSERT INTO cooler_specs (product_id, type, height_mm) VALUES
 (17, 'Air', 155),
 (18, 'AIO', NULL);
 
-INSERT INTO cooler_sockets VALUES
+INSERT INTO cooler_sockets (product_id, socket) VALUES
 (17, 'AM5'), (17, 'AM4'), (17, 'LGA1700'),
 (18, 'AM5'), (18, 'AM4'), (18, 'LGA1700');
