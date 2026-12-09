@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Products</h1>
+  <a href="/admin/products/new" class="btn btn-primary">+ Add product</a>
+</div>
+
+<form method="GET" action="/admin/products" class="mb-3" style="max-width: 300px;">
+  <select name="category" class="form-select" onchange="this.form.submit()">
+    <option value="">All categories</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.slug %>" <%= selected === c.slug ? 'selected' : '' %>><%= c.name %></option>
+    <% }) %>
+  </select>
+</form>
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>ID</th><th>Category</th><th>Name</th><th>Brand</th>
+      <th>Price (S$)</th><th>Stock</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.id %></td>
+        <td><%= p.category %></td>
+        <td><%= p.name %></td>
+        <td><%= p.brand %></td>
+        <td><%= Number(p.price).toFixed(2) %></td>
+        <td><%= p.stock %></td>
+        <td>
+          <div class="d-flex gap-2">
+            <a href="/admin/products/<%= p.id %>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+            <form method="POST" action="/admin/products/<%= p.id %>/delete"
+                  onsubmit="return confirm('Delete this product?')">
+              <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>
