@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+
+<h1 class="mb-3">Add product: choose a category</h1>
+<div class="list-group" style="max-width: 400px;">
+  <% categories.forEach(c => { %>
+    <a href="/admin/products/new?category=<%= c.slug %>" class="list-group-item list-group-item-action">
+      <%= c.name %>
+    </a>
+  <% }) %>
+</div>
+
+<%- include('../partials/footer') %>
